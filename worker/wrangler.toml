@@ -1,0 +1,9 @@
+name = "trading212-analysis-proxy"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+
+# In production, restrict to your app's origin(s) — comma-separated.
+# If unset, the worker reflects the request Origin (convenient for local dev only;
+# do not ship that way).
+# [vars]
+# ALLOWED_ORIGINS = "https://your-app.example.com,http://localhost:5173"

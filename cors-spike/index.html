@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CORS spike — Trading212 (throwaway)</title>
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 16px; color: #0d141c; }
+      h1 { font-size: 20px; }
+      input, button { font: inherit; padding: 8px 10px; }
+      input { width: 320px; border: 1px solid #ccc; border-radius: 6px; }
+      button { border: 1px solid #0A84FF; background: #0A84FF; color: #fff; border-radius: 6px; cursor: pointer; }
+      pre { background: #f4f6f8; padding: 12px; border-radius: 8px; white-space: pre-wrap; word-break: break-word; }
+      .note { color: #4d5867; }
+    </style>
+  </head>
+  <body>
+    <h1>CORS spike — browser → Trading212 (throwaway)</h1>
+    <p class="note">
+      This is a disposable test (delete the <code>cors-spike/</code> folder afterwards). It attempts a
+      <strong>direct</strong> browser fetch of the Trading212 demo API. Expected outcome: a
+      <strong>CORS / network failure</strong> in the console — which is exactly why the app needs the
+      <code>worker/</code> proxy. Use a <strong>READ-ONLY</strong> demo key. Serve over http
+      (e.g. <code>npx serve cors-spike</code>) rather than file://, then open the printed URL.
+    </p>
+    <p>
+      <input id="key" type="password" placeholder="Trading212 READ-ONLY demo key" autocomplete="off" />
+      <button id="go" type="button">Try direct fetch</button>
+    </p>
+    <pre id="out">Result will appear here…</pre>
+    <script>
+      const out = document.getElementById('out');
+      document.getElementById('go').addEventListener('click', async () => {
+        const key = document.getElementById('key').value.trim();
+        out.textContent = 'Fetching https://demo.trading212.com/api/v0/equity/account/cash …';
+        try {
+          const res = await fetch('https://demo.trading212.com/api/v0/equity/account/cash', {
+            headers: key ? { Authorization: key } : {},
+          });
+          out.textContent =
+            `Unexpected SUCCESS: HTTP ${res.status}\n` +
+            `(If you see this, CORS is NOT blocking — the proxy may be optional.)\n` +
+            (await res.text());
+        } catch (err) {
+          out.textContent =
+            'BLOCKED (expected): the browser refused the cross-origin request.\n' +
+            'This confirms a server-side proxy (worker/) is required.\n\n' +
+            String(err);
+        }
+      });
+    </script>
+  </body>
+</html>

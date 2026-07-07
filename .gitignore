@@ -192,3 +192,27 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# ─── Node / Vite / PWA / Claude Code (trading212-analysis) ───
+node_modules/
+dist/
+dist-ssr/
+dev-dist/
+*.local
+.vite/
+coverage/
+
+# Vite env files — secrets never belong here (BYOK keys live in localStorage)
+.env.local
+.env.*.local
+
+# Claude Code — personal settings only (the shared .claude/settings.json IS committed)
+.claude/settings.local.json
+
+# Cloudflare Worker build/runtime artifacts
+.wrangler/
+worker/.dev.vars
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db

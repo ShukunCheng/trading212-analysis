@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Trading212 Analysis">
+  <rect width="512" height="512" rx="112" fill="#0A84FF" />
+  <path d="M104 328 L216 216 L296 296 L408 168" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M332 168 H408 V244" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
